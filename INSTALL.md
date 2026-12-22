@@ -36,7 +36,7 @@ python3 scripts/build_routing.py
 
 ```bash
 cd ~/workspace/custom-skills/kavi-all-workbench
-python3 scripts/search_catalog.py --route "把这个视频字幕改一下"   # 期望 subtitle-motion 主链
+python3 scripts/search_catalog.py --route "把这个视频字幕改一下"   # 期望 footage-edit 主链（纯字幕修正跳过生成；2026-12-22 成员探讨裁决，补丁见 patches/20261222-subtitle-routing/）
 python3 scripts/search_catalog.py --route "查真人带货探店视频提示词" # 期望选中 prompt-library-video
 python3 scripts/search_catalog.py --route "做一张菜品GIF"          # 期望 dish-gif，带 ≤2M 停点
 ```
