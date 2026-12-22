@@ -1,35 +1,20 @@
-# MANIFEST — 工作流迁移包 2026-12-21
+# MANIFEST — 工作流迁移包 2026-12-22
 
-整包：workflow-migration-20261221.tar.zst，715 MB，sha256 `2a7caf72eca18d5e0754afb30ab1447a05b2a9366d0abcad667ddea5bcb9f03e`
-分卷 8 卷（每卷 ≤90MB，GitHub 单文件上限 100MB 强制分卷），合并：`cat workflow-migration-20261221.part* > workflow-migration-20261221.tar.zst`
-包内条目 61,287（含目录），文件 53,219 个。
+整包 workflow-migration-20261222.tar.zst：961 MB，sha256 `399746c3e53ddefca549e4df919a1a584939b4301ed2f307cb027efd53f6e838`
+分卷 11 卷（10×90MB + 61MB），合并 `cat workflow-migration-20261222.part* > workflow-migration-20261222.tar.zst`，合并哈希已验证与整包一致。
+包内条目 101,276（含目录），文件 84,005 个，原始大小约 2.0GB。node_modules/venv/__pycache__ 命中 0。
 
 ## 内容
-| 部分 | 文件数 | 原始大小 |
-|---|---|---|
-| workspace/custom-skills/（2,294 件技能，含 kavi-all-workbench 34 链/12 专家团/catalog、codex-workbench） | 48,471 | 1,160 MB |
-| workspace/media-production-runtime/（CreativeDR DR-1217 + DR-1216.1） | 4,728 | 112 MB |
-| workspace/prism-1217-m01/ | 9 | 15 KB |
-| home/AGENTS.md、SOUL.md、IDENTITY.md | 3 | — |
-| 台账 ledger.jsonl、34 链终表、benchmark 考卷、INSTALL.md | 8 | — |
+- workspace/custom-skills/ 全部技能（含 kavi-all-workbench 34 链/12 专家团/catalog、codex-workbench、提示词四库 prompt-library-image/video/content/pose、lanshu-video-prompt-kit、awesome-muse-prompts、talking-head-script-skill、prisma-render、12 件新登记等）
+- workspace/media-production-runtime/（CreativeDR DR-1217 + DR-1216.1 回落，venv/模型已排除）
+- workspace/prism-1217-m01/
+- home/AGENTS.md、SOUL.md、IDENTITY.md
+- 台账 ledger.jsonl、benchmark 考卷、INSTALL.md
 
-## 分卷 sha256
-| 卷 | 大小 | sha256 |
-|---|---|---|
-| workflow-migration-20261221.part00 | 94.4 MB | 4590668ad267f22f3fc3d421941dd4eedc08e6418c09b1dae934e454525b0389 |
-| workflow-migration-20261221.part01 | 94.4 MB | 318a60dc49fc7ac0e227688c8012b5ba169d6bad94de2379b630d478a9e545b6 |
-| workflow-migration-20261221.part02 | 94.4 MB | 6cf083b3faa354e54d4fbb72e9ad4d3ec3542b55fbb7d042e798a947b66e4f96 |
-| workflow-migration-20261221.part03 | 94.4 MB | 4cd6444faf8923f89c56c772d0fdfe9e7ab716bb0e57bf6629cafbab165a8f92 |
-| workflow-migration-20261221.part04 | 94.4 MB | c7a35f68bf568466ff24db6df294ca4c46d63c86e869954afdd574f81138ac4e |
-| workflow-migration-20261221.part05 | 94.4 MB | 63f499d37cf77e5ab5de2d9e8751f0b981c5353f2a2e8e1d647382da4bda4eb5 |
-| workflow-migration-20261221.part06 | 94.4 MB | b818455eaf88727a68c17d87f171d63a002413a2f4ff62401443ccdd369b1405 |
-| workflow-migration-20261221.part07 | 88.3 MB | 944a35b84c46e77b6d44c7f5db2a0ba7b3ed9800f105e37e00800eef820b5333 |
+## 排除与扫描
+- 凭据/密钥/cookie/token、门店数据、私人记忆、媒体素材、tools/ 运行时、node_modules/__pycache__/.git/venv/*.pyc、media-production-runtime 内 venv 与模型均未进包。
+- 密钥扫描（私钥头/GitHub PAT/AWS AKIA 模式）：仅 figure-studio/evals 示例占位符 `ghp_EXAM…` 一处，非真实凭据；sealed_token 已在包内脱敏。
 
-## 排除（未进包）
-- 凭据/密钥/cookie/token：扫描 62,582 文件，无真实私钥/AWS/GitHub PAT；gsap-explainer 现存仅占位符
-- 脱敏：remotion 文档示例 api-key（32 位 hex）、video-shotcraft README sealed_token 包内改为 REDACTED
-- 五店经营数据、brain 蒸馏包、媒体素材
-- ~/workspace/tools/ 运行时大包约 33.5G（venv/模型/二进制）：只在 INSTALL.md 写重装清单
-- media-production-runtime 内 venv 与模型（faster-whisper/piper 等约 2G）
-- node_modules/__pycache__/.git/venv/*.pyc 缓存
-- platform-login 登录态、cobalt keys.json（不在打包范围内，未触碰）
+## 分享建议
+- 先发 guide 安装引导包（INSTALL+MANIFEST+核心工作流入口，约 1.3MB）给每位成员 Muse，让其确认接收方式与磁盘空间。
+- 完整包 961MB/11 卷：connection.share 逐卷分享（每卷 90MB），成员收齐后按 INSTALL 合并校验安装；或走私有 GitHub 仓库 Release 分卷。单文件直发大概率超分享上限，不建议。
